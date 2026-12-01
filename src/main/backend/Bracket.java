@@ -186,8 +186,9 @@ public class Bracket {
         int losersRounds = 2 * ((int)(Math.log(pool.getInitialPoolSize()) / Math.log(2))) - 2;
         Integer matchPositionMarker = 101;
         int consolidationMarker = 1;
-        //if the
-        int maxMatchesInRound = pool.getInitialPoolSize() / 2; // needs to be the initial size cut in half, because its starts at the second round
+
+        // needs to be the initial size cut in half, because its starts at the second round
+        int maxMatchesInRound = pool.getInitialPoolSize() / 2;
 
         if (!pool.getPreliminaries().isEmpty()) {
             matchPositionMarker = 201;
@@ -202,6 +203,7 @@ public class Bracket {
 //            totalLosersRoundsCount++; // need to increment to account for the first losers round being filled.
             losersRounds += 2;
         }
+
         //creates placeholder pools for each round, and resets when the last position of the round has a match
         for (int i = 0; i < losersRounds + 1; i++) {
             while (matchPositionMarker % 100 <= maxMatchesInRound) {
@@ -238,7 +240,7 @@ public class Bracket {
 
     //FINISHED
     private void seedPrelimMatches(ArrayList<Player> sortedPlayers, int poolCount, int prelimCount) {
-        int[] subOrder = {1, 5, 7, 3, 4, 6, 8, 2};
+        int[] subOrder = {1, 5, 7, 3, 4, 8, 6, 2};
         int[] poolOrder = generatePoolOrder(poolCount);
         int subOrderCount = 0;
         int poolOrderCount = 0;
@@ -270,7 +272,7 @@ public class Bracket {
         int playerLeft = singleSeededPlayers * 2;
         int playerRight = sortedPlayers.size() - 1;
         int currentPoolMark = 1;
-        int[] subOrder = {1, 5, 7, 3, 4, 6, 8, 2};
+        int[] subOrder = {1, 5, 7, 3, 4, 8, 6, 2};
         int[] poolOrder = generatePoolOrder(numberOfPools);
         int subOrderCount = 0;
         int poolOrderCount = 0;

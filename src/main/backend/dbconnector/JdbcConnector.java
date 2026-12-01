@@ -90,7 +90,9 @@ public class JdbcConnector {
             primeConnection.isValid(10);
             System.out.println("INFO: Successfully connected and validated");
         }
-        catch (Exception e) { System.out.println("ERROR: Failed to connect. Cause: " + e.getMessage()); }
+        catch (Exception e) {
+            System.out.println("ERROR: Failed to connect. Cause: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
     }
 
 

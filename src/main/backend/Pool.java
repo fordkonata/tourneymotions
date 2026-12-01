@@ -284,8 +284,8 @@ public class Pool {
                     case 3 -> 102;
                     case 4 -> 103;
                     case 5 -> 104;
-                    case 6 -> 105;
-                    case 7 -> 106;
+                    case 7 -> 105;
+                    case 8 -> 106;
                     default -> losersMatchPosition;
                 };
                 break;
@@ -542,9 +542,6 @@ public class Pool {
 
             Match existingLosersMatch = this.losersSide.get(losersMatchPosition);
 
-            this.losersSide.get(losersMatchPosition - 1);
-
-
             if (!this.preliminaries.isEmpty() && losersMatchPosition / 100 == 1) existingLosersMatch.setPlayer1(loser);
 
             else {
@@ -554,7 +551,6 @@ public class Pool {
 
                     else existingLosersMatch.setPlayer1(loser);
                 }
-
 
                 if (existingLosersMatch.getP1() == null) existingLosersMatch.setPlayer1(loser);
 

@@ -140,7 +140,7 @@ public class PlayerQueries {
     }
 
     public void updateBracketPlacementsMap(Player player, Long tournamentID, String gameName) {
-        String insertToBracketPlacementsMap = "insert into player_bracket_placements_map (player_id, tournamentID, " +
+        String insertToBracketPlacementsMap = "insert into player_bracket_placements_map (player_id, tournament_id, " +
                 "game_name, placement) VALUES (?,?,?,?) ";
         try (PreparedStatement pState = connection.prepareStatement(insertToBracketPlacementsMap)) {
             pState.setLong(1, player.getPlayerID());
